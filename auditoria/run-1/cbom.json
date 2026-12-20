@@ -1,0 +1,406 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:00a974af-469c-453b-afd5-fc103ddb2f5c",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-19T12:39:52.970Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "migrate-post-quantum"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "bom-ref": "audited-system",
+      "name": "cofre-fidc-demo"
+    },
+    "properties": [
+      {
+        "name": "migrate-post-quantum:confirmed-records",
+        "value": "6"
+      },
+      {
+        "name": "migrate-post-quantum:omitted-unconfirmed-records",
+        "value": "1"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa-ecdsa-p-256-with-sha-256-asn-1-signature-p-256-signature",
+      "name": "ECDSA P-256 with SHA-256 (ASN.1 signature)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "parameterSetIdentifier": "P-256",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "cofre-fidc-demo:internal/webhook/verify.go",
+            "line": 11,
+            "additionalContext": "repo:cofre-fidc-demo:signature:ECDSA-P256:internal/webhook/verify.go: The bank's public key was exchanged once at onboarding and is pinned"
+          },
+          {
+            "location": "cofre-fidc-demo:internal/webhook/verify.go",
+            "line": 19,
+            "additionalContext": "repo:cofre-fidc-demo:signature:ECDSA-P256:internal/webhook/verify.go: ecdsa.VerifyASN1 decides whether the notice is accepted"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "migrate-post-quantum:family",
+          "value": "ECDSA"
+        },
+        {
+          "name": "migrate-post-quantum:quantum-status",
+          "value": "vulnerable"
+        },
+        {
+          "name": "migrate-post-quantum:fingerprint",
+          "value": "repo:cofre-fidc-demo:signature:ECDSA-P256:internal/webhook/verify.go"
+        },
+        {
+          "name": "migrate-post-quantum:severity:repo:cofre-fidc-demo:signature:ECDSA-P256:internal/webhook/verify.go",
+          "value": "medium"
+        },
+        {
+          "name": "migrate-post-quantum:evidence-level:repo:cofre-fidc-demo:signature:ECDSA-P256:internal/webhook/verify.go",
+          "value": "code"
+        },
+        {
+          "name": "migrate-post-quantum:blast-radius:repo:cofre-fidc-demo:signature:ECDSA-P256:internal/webhook/verify.go",
+          "value": "single_system"
+        },
+        {
+          "name": "migrate-post-quantum:protocol:repo:cofre-fidc-demo:signature:ECDSA-P256:internal/webhook/verify.go",
+          "value": "webhook"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa-ecdsa-secp256k1-ethereum-transaction-signature-secp256k1-signature",
+      "name": "ECDSA secp256k1 (Ethereum transaction signature)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "parameterSetIdentifier": "secp256k1",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "cofre-fidc-demo:internal/ledger/signer.go",
+            "line": 14,
+            "additionalContext": "repo:cofre-fidc-demo:signature:ECDSA-secp256k1:internal/ledger/signer.go: The same issuer key holds the MINTER role in every series contract"
+          },
+          {
+            "location": "cofre-fidc-demo:internal/ledger/signer.go",
+            "line": 26,
+            "additionalContext": "repo:cofre-fidc-demo:signature:ECDSA-secp256k1:internal/ledger/signer.go: crypto.HexToECDSA loads the key from ISSUER_PRIVATE_KEY"
+          },
+          {
+            "location": "cofre-fidc-demo:internal/ledger/signer.go",
+            "line": 35,
+            "additionalContext": "repo:cofre-fidc-demo:signature:ECDSA-secp256k1:internal/ledger/signer.go: types.SignTx signs every quota transaction with it"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "migrate-post-quantum:family",
+          "value": "ECDSA"
+        },
+        {
+          "name": "migrate-post-quantum:quantum-status",
+          "value": "vulnerable"
+        },
+        {
+          "name": "migrate-post-quantum:fingerprint",
+          "value": "repo:cofre-fidc-demo:signature:ECDSA-secp256k1:internal/ledger/signer.go"
+        },
+        {
+          "name": "migrate-post-quantum:severity:repo:cofre-fidc-demo:signature:ECDSA-secp256k1:internal/ledger/signer.go",
+          "value": "medium"
+        },
+        {
+          "name": "migrate-post-quantum:evidence-level:repo:cofre-fidc-demo:signature:ECDSA-secp256k1:internal/ledger/signer.go",
+          "value": "code"
+        },
+        {
+          "name": "migrate-post-quantum:blast-radius:repo:cofre-fidc-demo:signature:ECDSA-secp256k1:internal/ledger/signer.go",
+          "value": "multiple_systems"
+        },
+        {
+          "name": "migrate-post-quantum:protocol:repo:cofre-fidc-demo:signature:ECDSA-secp256k1:internal/ledger/signer.go",
+          "value": "Ethereum transactions"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-rsa-oaep-with-sha-256-wrapping-an-aes-256-gcm-key-rsa-2048-minimum-set-by-the-manager-s-key-public-key-encryption",
+      "name": "RSA-OAEP with SHA-256 wrapping an AES-256-GCM key",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "parameterSetIdentifier": "RSA-2048 minimum, set by the manager's key",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "cofre-fidc-demo:internal/kyc/export.go",
+            "line": 36,
+            "additionalContext": "repo:cofre-fidc-demo:public-key-encryption:RSA-OAEP-2048:internal/kyc/export.go: Accepts the manager key only if it is RSA with at least 2048 bits"
+          },
+          {
+            "location": "cofre-fidc-demo:internal/kyc/export.go",
+            "line": 63,
+            "additionalContext": "repo:cofre-fidc-demo:public-key-encryption:RSA-OAEP-2048:internal/kyc/export.go: rsa.EncryptOAEP wraps the per-file AES key"
+          },
+          {
+            "location": "docs/retencao-de-dados.md",
+            "line": 3,
+            "additionalContext": "repo:cofre-fidc-demo:public-key-encryption:RSA-OAEP-2048:internal/kyc/export.go: KYC dossiers are kept for 10 years after the relationship ends"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "migrate-post-quantum:family",
+          "value": "RSA"
+        },
+        {
+          "name": "migrate-post-quantum:quantum-status",
+          "value": "vulnerable"
+        },
+        {
+          "name": "migrate-post-quantum:fingerprint",
+          "value": "repo:cofre-fidc-demo:public-key-encryption:RSA-OAEP-2048:internal/kyc/export.go"
+        },
+        {
+          "name": "migrate-post-quantum:severity:repo:cofre-fidc-demo:public-key-encryption:RSA-OAEP-2048:internal/kyc/export.go",
+          "value": "high"
+        },
+        {
+          "name": "migrate-post-quantum:evidence-level:repo:cofre-fidc-demo:public-key-encryption:RSA-OAEP-2048:internal/kyc/export.go",
+          "value": "code"
+        },
+        {
+          "name": "migrate-post-quantum:blast-radius:repo:cofre-fidc-demo:public-key-encryption:RSA-OAEP-2048:internal/kyc/export.go",
+          "value": "single_system"
+        },
+        {
+          "name": "migrate-post-quantum:protocol:repo:cofre-fidc-demo:public-key-encryption:RSA-OAEP-2048:internal/kyc/export.go",
+          "value": "custom envelope"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-rsassa-pkcs1-v1-5-with-sha-256-jwt-rs256-signature",
+      "name": "RSASSA-PKCS1-v1_5 with SHA-256 (JWT RS256)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "cofre-fidc-demo:internal/auth/session.go",
+            "line": 17,
+            "additionalContext": "repo:cofre-fidc-demo:signature:RS256:internal/auth/session.go: jwt.SigningMethodRS256, tokens expire after one hour"
+          },
+          {
+            "location": "cofre-fidc-demo:internal/auth/session.go",
+            "line": 24,
+            "additionalContext": "repo:cofre-fidc-demo:signature:RS256:internal/auth/session.go: WithValidMethods accepts only RS256"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "migrate-post-quantum:family",
+          "value": "RSA"
+        },
+        {
+          "name": "migrate-post-quantum:quantum-status",
+          "value": "vulnerable"
+        },
+        {
+          "name": "migrate-post-quantum:fingerprint",
+          "value": "repo:cofre-fidc-demo:signature:RS256:internal/auth/session.go"
+        },
+        {
+          "name": "migrate-post-quantum:severity:repo:cofre-fidc-demo:signature:RS256:internal/auth/session.go",
+          "value": "low"
+        },
+        {
+          "name": "migrate-post-quantum:evidence-level:repo:cofre-fidc-demo:signature:RS256:internal/auth/session.go",
+          "value": "code"
+        },
+        {
+          "name": "migrate-post-quantum:blast-radius:repo:cofre-fidc-demo:signature:RS256:internal/auth/session.go",
+          "value": "single_system"
+        },
+        {
+          "name": "migrate-post-quantum:protocol:repo:cofre-fidc-demo:signature:RS256:internal/auth/session.go",
+          "value": "JWT"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/x25519-go-runtime-tls-default-groups-without-x25519mlkem768-go-1-22-directive-tlsmlkem-default-off-key-exchange",
+      "name": "Go runtime TLS default groups without X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "parameterSetIdentifier": "go 1.22 directive, tlsmlkem default off",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "cofre-fidc-demo:go.mod",
+            "line": 3,
+            "additionalContext": "repo:cofre-fidc-demo:key-exchange:go-directive-1.22:go.mod: go 1.22"
+          },
+          {
+            "location": "https://go.dev/doc/godebug",
+            "additionalContext": "repo:cofre-fidc-demo:key-exchange:go-directive-1.22:go.mod: An older go line keeps that version's defaults; X25519MLKEM768 became the default in Go 1.24 and the tlsmlkem setting reverts it"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "migrate-post-quantum:family",
+          "value": "X25519"
+        },
+        {
+          "name": "migrate-post-quantum:quantum-status",
+          "value": "vulnerable"
+        },
+        {
+          "name": "migrate-post-quantum:fingerprint",
+          "value": "repo:cofre-fidc-demo:key-exchange:go-directive-1.22:go.mod"
+        },
+        {
+          "name": "migrate-post-quantum:severity:repo:cofre-fidc-demo:key-exchange:go-directive-1.22:go.mod",
+          "value": "low"
+        },
+        {
+          "name": "migrate-post-quantum:evidence-level:repo:cofre-fidc-demo:key-exchange:go-directive-1.22:go.mod",
+          "value": "code"
+        },
+        {
+          "name": "migrate-post-quantum:blast-radius:repo:cofre-fidc-demo:key-exchange:go-directive-1.22:go.mod",
+          "value": "single_system"
+        },
+        {
+          "name": "migrate-post-quantum:protocol:repo:cofre-fidc-demo:key-exchange:go-directive-1.22:go.mod",
+          "value": "TLS 1.3"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/x25519-tls-key-exchange-limited-to-x25519-and-ecdhe-p-256-curvepreferences-x25519-p-256-minversion-tls-1-2-key-exchange",
+      "name": "TLS key exchange limited to X25519 and ECDHE P-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "parameterSetIdentifier": "CurvePreferences {X25519, P-256}; MinVersion TLS 1.2",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "cofre-fidc-demo:internal/server/tls.go",
+            "line": 20,
+            "additionalContext": "repo:cofre-fidc-demo:key-exchange:tls-classical-groups:internal/server/tls.go: CurvePreferences lists only tls.X25519 and tls.CurveP256"
+          },
+          {
+            "location": "cofre-fidc-demo:internal/server/tls.go",
+            "line": 18,
+            "additionalContext": "repo:cofre-fidc-demo:key-exchange:tls-classical-groups:internal/server/tls.go: MinVersion is TLS 1.2, where the hybrid groups do not exist"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "migrate-post-quantum:family",
+          "value": "X25519"
+        },
+        {
+          "name": "migrate-post-quantum:quantum-status",
+          "value": "vulnerable"
+        },
+        {
+          "name": "migrate-post-quantum:fingerprint",
+          "value": "repo:cofre-fidc-demo:key-exchange:tls-classical-groups:internal/server/tls.go"
+        },
+        {
+          "name": "migrate-post-quantum:severity:repo:cofre-fidc-demo:key-exchange:tls-classical-groups:internal/server/tls.go",
+          "value": "high"
+        },
+        {
+          "name": "migrate-post-quantum:evidence-level:repo:cofre-fidc-demo:key-exchange:tls-classical-groups:internal/server/tls.go",
+          "value": "code"
+        },
+        {
+          "name": "migrate-post-quantum:blast-radius:repo:cofre-fidc-demo:key-exchange:tls-classical-groups:internal/server/tls.go",
+          "value": "single_system"
+        },
+        {
+          "name": "migrate-post-quantum:protocol:repo:cofre-fidc-demo:key-exchange:tls-classical-groups:internal/server/tls.go",
+          "value": "TLS 1.2 and 1.3"
+        }
+      ]
+    }
+  ]
+}

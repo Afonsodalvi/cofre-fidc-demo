@@ -1,0 +1,55 @@
+{
+  "run_id": "run-1",
+  "started_at": "2026-12-19",
+  "skill_dir": "skills/migrate-post-quantum (commit 167a60113e293c1ddd0c194e1a3d935ff39c9a17)",
+  "output_dir": "cofre-fidc-demo/run-1",
+  "start": "interview",
+  "strategy": "strategy.md",
+  "mode": "single_session",
+  "path": "worklist",
+  "verification": "gap_pass",
+  "profile": null,
+  "ranking": "default",
+  "threat_profile": "accelerated",
+  "scope": {
+    "repositories": [
+      "cofre-fidc-demo"
+    ],
+    "systems": [],
+    "vendors": [],
+    "ecosystems": [
+      "go"
+    ],
+    "out_of_scope_areas": [
+      "build_and_release",
+      "cloud_infrastructure",
+      "corporate_systems",
+      "vendors"
+    ]
+  },
+  "access": {
+    "repositories": [
+      "cofre-fidc-demo"
+    ],
+    "connectors": [],
+    "web_search": true
+  },
+  "live_observation": {
+    "enabled": false,
+    "disabled_by": "default",
+    "access": [],
+    "observed": []
+  },
+  "remediation": {
+    "decision": "audit_only",
+    "work_items": []
+  },
+  "assumptions": [
+    "Repositório fictício criado para a demonstração",
+    "Tempo de sigilo tirado de docs/retencao-de-dados.md (10 anos)"
+  ],
+  "snapshot": "commit 49aea22",
+  "prior_runs": [],
+  "budget": null,
+  "run_status": "complete"
+}

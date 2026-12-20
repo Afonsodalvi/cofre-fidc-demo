@@ -1,0 +1,143 @@
+[
+  {
+    "coverage_id": "deps/go",
+    "kind": "dependency",
+    "area": "product",
+    "name": "go",
+    "starting_points": [
+      "go.mod"
+    ],
+    "companions": [
+      "DEPENDENCIES.md"
+    ],
+    "status": "partial",
+    "agent_id": "lead",
+    "reviewed": [
+      "go.mod"
+    ],
+    "checks": [
+      {
+        "method": "source",
+        "description": "Read go.mod for cryptographic libraries",
+        "result": "go-ethereum v1.14.12 (secp256k1 signing) and golang-jwt v5.2.1 (RS256); no go.sum, so the resolved versions were not read"
+      }
+    ],
+    "result_fingerprints": [],
+    "unresolved": [
+      "Library source was not read at the pinned versions; whether golang-jwt offers the ML-DSA algorithms of RFC 9964 is a blocker on the session-token record"
+    ]
+  },
+  {
+    "coverage_id": "repo/cofre-fidc-demo",
+    "kind": "repository",
+    "area": "product",
+    "name": "cofre-fidc-demo",
+    "starting_points": [
+      "."
+    ],
+    "companions": [
+      "WORKLIST.md",
+      "CODEBASES.md",
+      "IDENTITY-AND-SIGNING.md"
+    ],
+    "status": "covered",
+    "agent_id": "lead",
+    "reviewed": [
+      "README.md",
+      "go.mod",
+      "cmd/api/main.go",
+      "internal/server/tls.go",
+      "internal/kyc/export.go",
+      "internal/ledger/signer.go",
+      "internal/auth/session.go",
+      "internal/webhook/verify.go",
+      "docs/retencao-de-dados.md"
+    ],
+    "checks": [
+      {
+        "method": "scanner",
+        "description": "scan-crypto.cjs over the repository",
+        "result": "51 candidate locations in 8 files"
+      },
+      {
+        "method": "source",
+        "description": "Read every file in full, in work-list order A to F (single session, no helpers)",
+        "result": "Six public-key uses and one certificate whose algorithm is not in the repository"
+      }
+    ],
+    "result_fingerprints": [
+      "repo:cofre-fidc-demo:public-key-encryption:RSA-OAEP-2048:internal/kyc/export.go",
+      "repo:cofre-fidc-demo:key-exchange:tls-classical-groups:internal/server/tls.go",
+      "repo:cofre-fidc-demo:signature:ECDSA-secp256k1:internal/ledger/signer.go",
+      "repo:cofre-fidc-demo:signature:ECDSA-P256:internal/webhook/verify.go",
+      "repo:cofre-fidc-demo:signature:RS256:internal/auth/session.go",
+      "repo:cofre-fidc-demo:key-exchange:go-directive-1.22:go.mod",
+      "repo:cofre-fidc-demo:signature:tls-certificate:internal/server/tls.go"
+    ],
+    "unresolved": []
+  },
+  {
+    "coverage_id": "system/build-and-release",
+    "kind": "system",
+    "area": "build_and_release",
+    "name": "build-and-release",
+    "starting_points": [],
+    "companions": [],
+    "status": "out_of_scope",
+    "agent_id": null,
+    "reviewed": [],
+    "checks": [],
+    "result_fingerprints": [],
+    "unresolved": [
+      "Not in scope for this run: the owner chose 'only this repository's code and config' in the setup interview."
+    ]
+  },
+  {
+    "coverage_id": "system/cloud-infrastructure",
+    "kind": "system",
+    "area": "cloud_infrastructure",
+    "name": "cloud-infrastructure",
+    "starting_points": [],
+    "companions": [],
+    "status": "out_of_scope",
+    "agent_id": null,
+    "reviewed": [],
+    "checks": [],
+    "result_fingerprints": [],
+    "unresolved": [
+      "Not in scope for this run: the owner chose 'only this repository's code and config' in the setup interview."
+    ]
+  },
+  {
+    "coverage_id": "system/corporate-systems",
+    "kind": "system",
+    "area": "corporate_systems",
+    "name": "corporate-systems",
+    "starting_points": [],
+    "companions": [],
+    "status": "out_of_scope",
+    "agent_id": null,
+    "reviewed": [],
+    "checks": [],
+    "result_fingerprints": [],
+    "unresolved": [
+      "Not in scope for this run: the owner chose 'only this repository's code and config' in the setup interview."
+    ]
+  },
+  {
+    "coverage_id": "vendor/all",
+    "kind": "vendor",
+    "area": "vendors",
+    "name": "vendors",
+    "starting_points": [],
+    "companions": [],
+    "status": "out_of_scope",
+    "agent_id": null,
+    "reviewed": [],
+    "checks": [],
+    "result_fingerprints": [],
+    "unresolved": [
+      "Not in scope for this run: the owner chose 'only this repository's code and config' in the setup interview."
+    ]
+  }
+]

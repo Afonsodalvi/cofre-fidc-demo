@@ -1,0 +1,450 @@
+{
+  "scanner": "migrate-post-quantum/scan-crypto",
+  "note": "Candidate locations only. Read each one in context before recording anything. Absence of a match is not evidence of absence.",
+  "options": {
+    "includeVendored": false,
+    "maxPerFile": 8,
+    "maxFileBytes": 2097152,
+    "noExcerpts": false,
+    "lineExcerpts": false
+  },
+  "stats": {
+    "secret_files_not_opened": [],
+    "files_scanned": 9,
+    "skipped_binary": 0,
+    "skipped_symlinks": 0,
+    "skipped_large": [],
+    "ignored_directories": [
+      ".git"
+    ],
+    "unreadable": 0,
+    "suppressed": 1
+  },
+  "summary": {
+    "candidates": 51,
+    "files_with_candidates": 8,
+    "by_pattern": {
+      "ecdsa": 11,
+      "ecdh": 2,
+      "rsa": 12,
+      "token-signing": 10,
+      "network-client": 2,
+      "certificates": 4,
+      "crypto-library": 1,
+      "crypto-api": 6,
+      "tls-config": 3
+    }
+  },
+  "candidates": [
+    {
+      "pattern": "ecdsa",
+      "family": "ECDSA",
+      "hint": "ECDSA signatures or NIST/SECG curves",
+      "file": "README.md",
+      "line": 9,
+      "text": "[match] P-256"
+    },
+    {
+      "pattern": "ecdh",
+      "family": "ECDH",
+      "hint": "Elliptic curve key agreement, including X25519 and X448",
+      "file": "README.md",
+      "line": 9,
+      "text": "[match] X25519"
+    },
+    {
+      "pattern": "rsa",
+      "family": "RSA",
+      "hint": "RSA keys, signatures or encryption",
+      "file": "README.md",
+      "line": 11,
+      "text": "[match] RSA"
+    },
+    {
+      "pattern": "ecdsa",
+      "family": "ECDSA",
+      "hint": "ECDSA signatures or NIST/SECG curves",
+      "file": "README.md",
+      "line": 12,
+      "text": "[match] ECDSA"
+    },
+    {
+      "pattern": "rsa",
+      "family": "RSA",
+      "hint": "RSA keys, signatures or encryption",
+      "file": "README.md",
+      "line": 13,
+      "text": "[match] RS256"
+    },
+    {
+      "pattern": "token-signing",
+      "family": "unknown",
+      "hint": "JWT, JWS or other token signing and verification",
+      "file": "README.md",
+      "line": 13,
+      "text": "[match] JWT"
+    },
+    {
+      "pattern": "ecdsa",
+      "family": "ECDSA",
+      "hint": "ECDSA signatures or NIST/SECG curves",
+      "file": "README.md",
+      "line": 14,
+      "text": "[match] ECDSA"
+    },
+    {
+      "pattern": "network-client",
+      "family": "unknown",
+      "hint": "Network client; the TLS key exchange is chosen by the runtime or library default and by the peer. Record where the connection goes and what data it carries",
+      "file": "cmd/api/main.go",
+      "line": 5,
+      "text": "[match] \"net/http\""
+    },
+    {
+      "pattern": "certificates",
+      "family": "unknown",
+      "hint": "X.509 certificates, key files and certificate automation",
+      "file": "cmd/api/main.go",
+      "line": 13,
+      "text": "[match] .crt"
+    },
+    {
+      "pattern": "crypto-library",
+      "family": "unknown",
+      "hint": "Cryptographic library in a go manifest; check the resolved version and how it is used",
+      "ecosystem": "go",
+      "library": "github.com/golang-jwt/jwt",
+      "file": "go.mod",
+      "line": 7,
+      "text": "[match] github.com/golang-jwt/jwt"
+    },
+    {
+      "pattern": "token-signing",
+      "family": "unknown",
+      "hint": "JWT, JWS or other token signing and verification",
+      "file": "go.mod",
+      "line": 7,
+      "text": "[match] jwt"
+    },
+    {
+      "pattern": "rsa",
+      "family": "RSA",
+      "hint": "RSA keys, signatures or encryption",
+      "file": "internal/auth/session.go",
+      "line": 4,
+      "text": "[match] rsa"
+    },
+    {
+      "pattern": "crypto-api",
+      "family": "unknown",
+      "hint": "Cryptographic library or API in use; read the call to find the algorithm",
+      "file": "internal/auth/session.go",
+      "line": 4,
+      "text": "[match] \"crypto/rsa\""
+    },
+    {
+      "pattern": "token-signing",
+      "family": "unknown",
+      "hint": "JWT, JWS or other token signing and verification",
+      "file": "internal/auth/session.go",
+      "line": 7,
+      "text": "[match] jwt"
+    },
+    {
+      "pattern": "rsa",
+      "family": "RSA",
+      "hint": "RSA keys, signatures or encryption",
+      "file": "internal/auth/session.go",
+      "line": 11,
+      "text": "[match] rsa"
+    },
+    {
+      "pattern": "token-signing",
+      "family": "unknown",
+      "hint": "JWT, JWS or other token signing and verification",
+      "file": "internal/auth/session.go",
+      "line": 12,
+      "text": "[match] jwt"
+    },
+    {
+      "pattern": "token-signing",
+      "family": "unknown",
+      "hint": "JWT, JWS or other token signing and verification",
+      "file": "internal/auth/session.go",
+      "line": 14,
+      "text": "[match] jwt"
+    },
+    {
+      "pattern": "token-signing",
+      "family": "unknown",
+      "hint": "JWT, JWS or other token signing and verification",
+      "file": "internal/auth/session.go",
+      "line": 15,
+      "text": "[match] jwt"
+    },
+    {
+      "pattern": "token-signing",
+      "family": "unknown",
+      "hint": "JWT, JWS or other token signing and verification",
+      "file": "internal/auth/session.go",
+      "line": 17,
+      "text": "[match] jwt"
+    },
+    {
+      "pattern": "rsa",
+      "family": "RSA",
+      "hint": "RSA keys, signatures or encryption",
+      "file": "internal/auth/session.go",
+      "line": 20,
+      "text": "[match] RS256"
+    },
+    {
+      "pattern": "rsa",
+      "family": "RSA",
+      "hint": "RSA keys, signatures or encryption",
+      "file": "internal/auth/session.go",
+      "line": 21,
+      "text": "[match] rsa"
+    },
+    {
+      "pattern": "token-signing",
+      "family": "unknown",
+      "hint": "JWT, JWS or other token signing and verification",
+      "file": "internal/auth/session.go",
+      "line": 21,
+      "text": "[match] jwt"
+    },
+    {
+      "pattern": "token-signing",
+      "family": "unknown",
+      "hint": "JWT, JWS or other token signing and verification",
+      "file": "internal/auth/session.go",
+      "line": 22,
+      "text": "[match] jwt"
+    },
+    {
+      "pattern": "token-signing",
+      "family": "unknown",
+      "hint": "JWT, JWS or other token signing and verification",
+      "file": "internal/auth/session.go",
+      "line": 23,
+      "text": "[match] jwt"
+    },
+    {
+      "pattern": "rsa",
+      "family": "RSA",
+      "hint": "RSA keys, signatures or encryption",
+      "file": "internal/auth/session.go",
+      "line": 24,
+      "text": "[match] RS256"
+    },
+    {
+      "pattern": "rsa",
+      "family": "RSA",
+      "hint": "RSA keys, signatures or encryption",
+      "file": "internal/kyc/export.go",
+      "line": 7,
+      "text": "[match] rsa"
+    },
+    {
+      "pattern": "crypto-api",
+      "family": "unknown",
+      "hint": "Cryptographic library or API in use; read the call to find the algorithm",
+      "file": "internal/kyc/export.go",
+      "line": 7,
+      "text": "[match] \"crypto/rsa\""
+    },
+    {
+      "pattern": "certificates",
+      "family": "unknown",
+      "hint": "X.509 certificates, key files and certificate automation",
+      "file": "internal/kyc/export.go",
+      "line": 9,
+      "text": "[match] x509"
+    },
+    {
+      "pattern": "crypto-api",
+      "family": "unknown",
+      "hint": "Cryptographic library or API in use; read the call to find the algorithm",
+      "file": "internal/kyc/export.go",
+      "line": 9,
+      "text": "[match] \"crypto/x509\""
+    },
+    {
+      "pattern": "certificates",
+      "family": "unknown",
+      "hint": "X.509 certificates, key files and certificate automation",
+      "file": "internal/kyc/export.go",
+      "line": 31,
+      "text": "[match] x509"
+    },
+    {
+      "pattern": "rsa",
+      "family": "RSA",
+      "hint": "RSA keys, signatures or encryption",
+      "file": "internal/kyc/export.go",
+      "line": 35,
+      "text": "[match] rsa"
+    },
+    {
+      "pattern": "rsa",
+      "family": "RSA",
+      "hint": "RSA keys, signatures or encryption",
+      "file": "internal/kyc/export.go",
+      "line": 37,
+      "text": "[match] RSA"
+    },
+    {
+      "pattern": "rsa",
+      "family": "RSA",
+      "hint": "RSA keys, signatures or encryption",
+      "file": "internal/kyc/export.go",
+      "line": 62,
+      "text": "[match] RSA"
+    },
+    {
+      "pattern": "rsa",
+      "family": "RSA",
+      "hint": "RSA keys, signatures or encryption",
+      "file": "internal/kyc/export.go",
+      "line": 63,
+      "text": "[match] rsa"
+    },
+    {
+      "pattern": "ecdsa",
+      "family": "ECDSA",
+      "hint": "ECDSA signatures or NIST/SECG curves",
+      "file": "internal/ledger/signer.go",
+      "line": 4,
+      "text": "[match] ecdsa"
+    },
+    {
+      "pattern": "crypto-api",
+      "family": "unknown",
+      "hint": "Cryptographic library or API in use; read the call to find the algorithm",
+      "file": "internal/ledger/signer.go",
+      "line": 4,
+      "text": "[match] \"crypto/ecdsa\""
+    },
+    {
+      "pattern": "ecdsa",
+      "family": "ECDSA",
+      "hint": "ECDSA signatures or NIST/SECG curves",
+      "file": "internal/ledger/signer.go",
+      "line": 16,
+      "text": "[match] ecdsa"
+    },
+    {
+      "pattern": "ecdsa",
+      "family": "ECDSA",
+      "hint": "ECDSA signatures or NIST/SECG curves",
+      "file": "internal/ledger/signer.go",
+      "line": 20,
+      "text": "[match] secp256k1"
+    },
+    {
+      "pattern": "ecdsa",
+      "family": "ECDSA",
+      "hint": "ECDSA signatures or NIST/SECG curves",
+      "file": "internal/ledger/signer.go",
+      "line": 26,
+      "text": "[match] ECDSA"
+    },
+    {
+      "pattern": "crypto-api",
+      "family": "unknown",
+      "hint": "Cryptographic library or API in use; read the call to find the algorithm",
+      "file": "internal/server/tls.go",
+      "line": 4,
+      "text": "[match] \"crypto/tls\""
+    },
+    {
+      "pattern": "network-client",
+      "family": "unknown",
+      "hint": "Network client; the TLS key exchange is chosen by the runtime or library default and by the peer. Record where the connection goes and what data it carries",
+      "file": "internal/server/tls.go",
+      "line": 5,
+      "text": "[match] \"net/http\""
+    },
+    {
+      "pattern": "certificates",
+      "family": "unknown",
+      "hint": "X.509 certificates, key files and certificate automation",
+      "file": "internal/server/tls.go",
+      "line": 12,
+      "text": "[match] X509"
+    },
+    {
+      "pattern": "tls-config",
+      "family": "unknown",
+      "hint": "TLS version, cipher suite or group configuration",
+      "file": "internal/server/tls.go",
+      "line": 16,
+      "text": "[match] tls.Config"
+    },
+    {
+      "pattern": "tls-config",
+      "family": "unknown",
+      "hint": "TLS version, cipher suite or group configuration",
+      "file": "internal/server/tls.go",
+      "line": 18,
+      "text": "[match] MinVersion"
+    },
+    {
+      "pattern": "ecdh",
+      "family": "ECDH",
+      "hint": "Elliptic curve key agreement, including X25519 and X448",
+      "file": "internal/server/tls.go",
+      "line": 20,
+      "text": "[match] X25519"
+    },
+    {
+      "pattern": "tls-config",
+      "family": "unknown",
+      "hint": "TLS version, cipher suite or group configuration",
+      "file": "internal/server/tls.go",
+      "line": 20,
+      "text": "[match] CurvePreferences"
+    },
+    {
+      "pattern": "ecdsa",
+      "family": "ECDSA",
+      "hint": "ECDSA signatures or NIST/SECG curves",
+      "file": "internal/webhook/verify.go",
+      "line": 4,
+      "text": "[match] ecdsa"
+    },
+    {
+      "pattern": "crypto-api",
+      "family": "unknown",
+      "hint": "Cryptographic library or API in use; read the call to find the algorithm",
+      "file": "internal/webhook/verify.go",
+      "line": 4,
+      "text": "[match] \"crypto/ecdsa\""
+    },
+    {
+      "pattern": "ecdsa",
+      "family": "ECDSA",
+      "hint": "ECDSA signatures or NIST/SECG curves",
+      "file": "internal/webhook/verify.go",
+      "line": 11,
+      "text": "[match] ECDSA"
+    },
+    {
+      "pattern": "ecdsa",
+      "family": "ECDSA",
+      "hint": "ECDSA signatures or NIST/SECG curves",
+      "file": "internal/webhook/verify.go",
+      "line": 13,
+      "text": "[match] ecdsa"
+    },
+    {
+      "pattern": "ecdsa",
+      "family": "ECDSA",
+      "hint": "ECDSA signatures or NIST/SECG curves",
+      "file": "internal/webhook/verify.go",
+      "line": 19,
+      "text": "[match] ecdsa"
+    }
+  ]
+}
